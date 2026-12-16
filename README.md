@@ -6,7 +6,13 @@ Stockroom lets staff manage stock, review high-value orders and track deliveries
 
 [Quick start](#quick-start) · [Try the approval workflow](#try-the-approval-workflow) · [API contract](docs/api/api-contract.md) · [Deployment](docs/deployment/deployment.md)
 
-![Staff dashboard showing sales, order totals and available stock](docs/screenshots/dashboard.png)
+## Stockroom in 24 seconds
+
+Follow a ₹63,000 laptop order from checkout through approval, dispatch and delivery. The loop uses a test account and sample data.
+
+![Stockroom demo showing a salesperson submitting an order and an Admin approving, dispatching and marking it delivered](docs/screenshots/stockroom-demo.gif)
+
+[View the dashboard](docs/screenshots/dashboard.png) · [Read the step-by-step walkthrough](#try-the-approval-workflow)
 
 ## Who can do what?
 
