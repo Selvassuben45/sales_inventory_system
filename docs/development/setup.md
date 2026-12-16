@@ -1,6 +1,6 @@
 # Development setup
 
-The [README](../../README.md) defines the implementation phases. Use Python 3.13, Node 22, npm and MySQL 8. Create sales_inventory_db and sales_inventory_test with utf8mb4 and grant the local development account schema privileges on these two databases only. Keep test and production accounts separate.
+The [project specification](../project-specification.md) defines the implementation phases. Use Python 3.13, Node 22, npm and MySQL 8. Create sales_inventory_db and sales_inventory_test with utf8mb4 and grant the local development account schema privileges on these two databases only. Keep test and production accounts separate.
 
 ## Windows PowerShell: first-time setup
 

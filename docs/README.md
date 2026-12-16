@@ -1,5 +1,7 @@
 # Project documentation
 
+- [Original project specification](project-specification.md)
+
 - [Architecture overview](architecture/architecture.md)
 - [Architecture diagram source](architecture/architecture-diagram.mmd)
 - [Architecture decisions](architecture/decisions.md)
