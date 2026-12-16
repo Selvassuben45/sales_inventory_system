@@ -1,0 +1,28 @@
+flowchart TB
+    U[Sales user / Manager / Admin]
+    FE[React frontend<br/>Login, Orders, Products, Inventory, Dashboard]
+    API[FastAPI application<br/>REST API /api/v1]
+    AUTH[Authentication and RBAC]
+    MOD[Business modules<br/>Users, Customers, Products, Inventory,<br/>Orders, Approvals, Notifications, Dashboard]
+    SVC[Service layer<br/>Business rules and transaction boundaries]
+    ORM[SQLAlchemy data access]
+    subgraph MYSQL[MySQL InnoDB]
+        DB[(Business records and history)]
+        OUTBOX[(outbox_events)]
+    end
+    WORKER[Background outbox worker]
+    EMAIL[Email provider]
+    DOCS[OpenAPI / Swagger documentation]
+
+    U --> FE
+    FE <-->|HTTPS JSON| API
+    API --> AUTH
+    AUTH --> MOD
+    MOD --> SVC
+    SVC --> ORM
+    ORM <--> DB
+    ORM -->|same transaction as business writes| OUTBOX
+    OUTBOX -->|committed events| WORKER
+    WORKER -->|delivery status and retries| OUTBOX
+    WORKER --> EMAIL
+    API --> DOCS

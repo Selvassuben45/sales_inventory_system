@@ -1,0 +1,63 @@
+.journey {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.routeEnds {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+.routeMap {
+  height: clamp(250px, 38vh, 420px);
+  border-radius: 14px;
+  overflow: hidden;
+  color: #15283a;
+}
+.routePin,
+.freight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.routePin {
+  background: #192952;
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  font: bold 13px/24px system-ui;
+  width: 28px;
+  text-align: center;
+}
+.freight {
+  width: 48px;
+  height: 30px;
+  background: center/contain no-repeat url('./assets/lorry.svg');
+  filter: drop-shadow(0 3px 3px #0d173861);
+}
+.road {
+  height: 12px;
+  position: relative;
+  margin: 40px 24px 12px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 18px)
+      center/100% 2px no-repeat,
+    #344562;
+}
+.road .freight {
+  top: -22px;
+  transform: translateX(-50%);
+}
+.journey input[type='range'] {
+  width: 100%;
+  padding: 0;
+  margin: 10px 0 16px;
+  accent-color: var(--accent);
+}
+.routePanel button {
+  font-size: 14px;
+}

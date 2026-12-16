@@ -1,0 +1,138 @@
+.shop {
+  max-width: 1380px;
+  margin: auto;
+  padding: clamp(14px, 3vw, 44px);
+}
+.shopBar,
+.shopRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.shopBar {
+  margin-bottom: 24px;
+}
+.shopBar .appearance {
+  margin: 0;
+}
+.shopBar .palette {
+  right: 0;
+  left: auto;
+}
+.shopHero {
+  color: white;
+  padding: clamp(22px, 4vw, 50px);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 95% 120%, #327e99, transparent 56%),
+    linear-gradient(120deg, #122334, #163858);
+  margin-bottom: 22px;
+}
+.shopHero h1 {
+  font-size: clamp(27px, 4vw, 48px);
+  text-transform: none;
+  margin: 12px 0;
+}
+.shopHero p {
+  color: #d5e6f4;
+}
+.shopHero b {
+  color: #86f5d8;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+.shopGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+.shopGrid section {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  min-width: 0;
+}
+.shopGrid .shopRow {
+  margin-top: auto;
+}
+.shopGrid h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.shopGrid .studio {
+  height: auto;
+  aspect-ratio: 1.55;
+}
+.shopGrid .viewImage {
+  width: 100%;
+}
+.shopGrid strong {
+  font-size: 21px;
+}
+.shop .shopRow input[type='number'] {
+  width: 84px;
+}
+.shop .shopRow select,
+.shop .shopRow input[type='search'] {
+  flex: 1;
+  min-width: 145px;
+}
+.shop .basket {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.shop .shopLine {
+  border-bottom: 1px solid var(--edge);
+  padding: 14px 0;
+}
+.shop .shopLine small {
+  display: block;
+  margin-top: 6px;
+}
+.shop .receipt {
+  padding: 18px;
+  background: var(--wash);
+  border-radius: 14px;
+  margin-block: 18px;
+}
+.shop .receipt strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 6px;
+}
+.shop section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .shop .basket {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .shopBar .appearance {
+    margin-left: auto;
+  }
+  .shopBar .shopRow {
+    width: 100%;
+  }
+  .shopBar button {
+    padding: 9px;
+  }
+}
+.portalSwitch {
+  display: block;
+  color: var(--link);
+  text-align: center;
+  margin: 16px auto 0;
+  font-weight: 600;
+}
+.shopBar button[aria-pressed='false'] {
+  border: 1px solid var(--edge);
+}

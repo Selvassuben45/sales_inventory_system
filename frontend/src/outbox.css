@@ -1,0 +1,91 @@
+.mailMetrics,
+.mailFilters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  align-items: end;
+}
+.mailMetrics button.plain {
+  flex: 1 1 115px;
+  background: var(--paper);
+  color: var(--quiet);
+  border: 1px solid var(--edge);
+  padding: 16px;
+  text-align: left;
+}
+.mailMetrics strong {
+  display: block;
+  font-size: 28px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.mailMetrics button[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 -4px var(--accent);
+  background: var(--wash);
+}
+.mailFilters label {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 144px;
+  min-width: 0;
+}
+.mailFilters label:first-child {
+  flex-basis: 230px;
+}
+.mailFilters input,
+.mailFilters select {
+  width: 100%;
+  min-width: 0;
+}
+.mailTable td:first-child,
+.mailTable td:nth-child(3),
+td.accountNote {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 195px;
+  max-width: 315px;
+}
+.mailTable td div {
+  margin-top: 5px;
+  color: var(--quiet);
+}
+.mailTable td span {
+  background: var(--wash);
+  color: var(--ink);
+  font-weight: 700;
+}
+.mailTable td .mailSENT {
+  color: #075941;
+  background: #d5f8e8;
+}
+.mailTable td .mailFAILED {
+  color: #922020;
+  background: #ffdfdf;
+}
+.mailTable td .mailRETRY {
+  color: #794100;
+  background: #ffedc6;
+}
+.mailPreview,
+.mailPreview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mailPreview pre {
+  background: var(--wash);
+  padding: 16px;
+  border-radius: 12px;
+  font: inherit;
+}
+.overlay textarea {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  resize: vertical;
+}

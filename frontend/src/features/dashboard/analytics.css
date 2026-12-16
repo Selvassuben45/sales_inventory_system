@@ -1,0 +1,232 @@
+.analytics {
+  font-variant-numeric: tabular-nums;
+}
+.period,
+.queue > div,
+.barrow > div:first-child,
+.split,
+.legend > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.period,
+.barrow > div:first-child {
+  justify-content: space-between;
+}
+.period {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  color: #45645f;
+}
+.period > div {
+  background: #e3ebe9;
+  padding: 4px;
+  border-radius: 10px;
+}
+.period button {
+  background: transparent;
+  color: #3b605c;
+  padding: 6px 12px;
+}
+.period [aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 4px #153d3821;
+  color: #105c53;
+}
+.analytics .metrics section {
+  padding: 19px;
+  font-size: 13px;
+}
+.analytics .metrics strong {
+  margin: 6px 0;
+  font-size: clamp(21px, 2vw, 30px);
+}
+.analytics .metrics section:nth-child(3) strong {
+  color: #995404;
+}
+.queue {
+  border-left: 5px solid #eca53a;
+}
+.queue > div {
+  padding: 9px 0;
+  border-top: 1px solid #ebefee;
+  flex-wrap: wrap;
+}
+.queue span,
+.analytics p {
+  color: #55716c;
+  font-size: 13px;
+}
+.queue b:last-of-type,
+.legend b {
+  margin-left: auto;
+}
+.queue button {
+  padding: 7px 15px;
+}
+.panels,
+.stocklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+}
+.stocklist {
+  column-gap: 36px;
+}
+.analytics h2 {
+  margin-bottom: 5px;
+}
+.analytics p {
+  margin: 0 0 18px;
+}
+.barrow {
+  font-size: 14px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.barrow b {
+  white-space: nowrap;
+}
+.track {
+  height: 9px;
+  background: #eaf0ef;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 7px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #337bb8;
+  border-radius: 10px;
+}
+.split {
+  flex-wrap: wrap;
+  justify-content: space-around;
+  padding: 12px 0;
+  gap: 20px;
+}
+.ring {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.ring > div {
+  background: white;
+  border-radius: 50%;
+  width: 106px;
+  height: 106px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  padding-top: 19px;
+}
+.legend {
+  flex: 1;
+  min-width: 140px;
+}
+.legend > div {
+  margin: 10px 0;
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+@media (max-width: 850px) {
+  .panels,
+  .stocklist {
+    grid-template-columns: 1fr;
+  }
+  .queue span {
+    display: none;
+  }
+  .queue > div {
+    font-size: 13px;
+  }
+  .queue > div b:first-child {
+    flex-basis: 100%;
+  }
+  .queue b:last-of-type {
+    margin-left: 0;
+  }
+  .queue button {
+    margin-left: auto;
+  }
+}
+.ring {
+  position: relative;
+  background: var(--wash);
+}
+.ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  cursor: pointer;
+  transition:
+    opacity 0.16s,
+    stroke-width 0.16s;
+}
+.ring > div {
+  pointer-events: none;
+  display: grid;
+  place-content: center;
+  padding: 0;
+  gap: 2px;
+}
+.ring small {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.legend .plain {
+  padding: 2px;
+  text-align: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring circle {
+    animation-name: ringSweep;
+    animation-timing-function: linear;
+    animation-fill-mode: backwards;
+  }
+  .ring svg {
+    animation: ringTurn 1.7s ease-out;
+  }
+  .track i {
+    transform-origin: left;
+    animation: growBar 1.2s ease-out both;
+  }
+  .metrics section {
+    animation: metricEntry 0.5s ease-out both;
+  }
+}
+@keyframes ringSweep {
+  from {
+    stroke-dasharray: 0 100;
+  }
+  to {
+    stroke-dasharray: var(--share);
+  }
+}
+@keyframes ringTurn {
+  from {
+    transform: rotate(-270deg);
+  }
+}
+@keyframes growBar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes metricEntry {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

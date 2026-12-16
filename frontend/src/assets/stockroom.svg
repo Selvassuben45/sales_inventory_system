@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <style>@media(prefers-reduced-motion:no-preference){path{animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-2px)}}}</style>
+  <defs>
+    <linearGradient id="rgb" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#4effd7"/><stop offset=".42" stop-color="#48afff"/>
+      <stop offset=".75" stop-color="#c779ff"/><stop offset="1" stop-color="#ff8b88"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="#101c33"/>
+  <path fill="url(#rgb)" d="M4 13 20 5 36 13 20 20ZM4 16 20 23 36 16V22L20 29 4 22ZM4 25 20 32 36 25V30L20 37 4 30Z"/>
+</svg>

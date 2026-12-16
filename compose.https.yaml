@@ -1,0 +1,16 @@
+services:
+  proxy:
+    image: caddy:2-alpine
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    command: ["caddy", "reverse-proxy", "--from", "${PUBLIC_HOST:?set PUBLIC_HOST}", "--to", "api:8000"]
+    volumes:
+      - certificates:/data
+      - proxy_config:/config
+volumes:
+  certificates:
+  proxy_config:

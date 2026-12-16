@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs><radialGradient id="glass" cx=".3" cy=".25" r=".8">
+    <stop stop-color="#fff"/><stop offset=".32" stop-color="#47f4dc"/>
+    <stop offset=".7" stop-color="#4166f6"/><stop offset="1" stop-color="#642098"/>
+  </radialGradient></defs>
+  <circle cx="12" cy="12" r="8" fill="#18274b" stroke="white" stroke-width="1.5"/>
+  <circle cx="12" cy="12" r="6.5" fill="url(#glass)"/>
+</svg>

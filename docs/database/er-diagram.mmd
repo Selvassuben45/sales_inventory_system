@@ -1,0 +1,230 @@
+erDiagram
+    USERS {
+        bigint id PK
+        varchar full_name
+        varchar email UK
+        varchar password_hash
+        boolean is_active
+        datetime last_login_at
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    SESSIONS {
+        bigint id PK
+        bigint user_id FK
+        varchar refresh_token_hash UK
+        datetime expires_at
+        datetime revoked_at
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    ROLES {
+        bigint id PK
+        varchar name UK
+        varchar description
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    USER_ROLES {
+        bigint user_id PK, FK
+        bigint role_id PK, FK
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    CUSTOMERS {
+        bigint id PK
+        bigint account_id FK,UK
+        varchar name
+        varchar email
+        varchar phone
+        text address
+        varchar city
+        varchar state
+        varchar pin_code
+        boolean is_active
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    CATEGORIES {
+        bigint id PK
+        varchar name UK
+        varchar description
+        boolean is_active
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    PRODUCTS {
+        bigint id PK
+        bigint category_id FK
+        varchar sku UK
+        varchar image_key
+        varchar specifications
+        varchar name
+        decimal unit_price
+        decimal tax_rate
+        boolean is_active
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    INVENTORY {
+        bigint id PK
+        bigint product_id FK, UK
+        int quantity_on_hand
+        int quantity_reserved
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    INVENTORY_MOVEMENTS {
+        bigint id PK
+        bigint product_id FK
+        varchar movement_type
+        int quantity_delta_on_hand
+        int quantity_delta_reserved
+        varchar reference_type
+        bigint reference_id
+        text notes
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    SALES_ORDERS {
+        bigint id PK
+        varchar order_number UK
+        varchar idempotency_key
+        varchar request_hash
+        json destination
+        json shipment
+        decimal approval_threshold
+        bigint customer_id FK
+        bigint created_by FK
+        decimal subtotal
+        decimal tax_amount
+        decimal total_amount
+        varchar status
+        boolean requires_approval
+        datetime created_at
+        datetime updated_at
+        bigint updated_by FK
+    }
+    SALES_ORDER_ITEMS {
+        bigint id PK
+        bigint order_id FK
+        bigint product_id FK
+        int quantity
+        decimal unit_price
+        decimal tax_rate
+        decimal tax_amount
+        decimal line_total
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    STOCK_RESERVATIONS {
+        bigint id PK
+        bigint order_item_id FK, UK
+        int quantity
+        varchar status
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    APPROVAL_REQUESTS {
+        bigint id PK
+        bigint order_id FK, UK
+        varchar decision
+        bigint decided_by FK
+        datetime requested_at
+        datetime decided_at
+        varchar rejection_reason
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    ORDER_STATUS_HISTORY {
+        bigint id PK
+        bigint order_id FK
+        varchar old_status
+        varchar new_status
+        bigint changed_by FK
+        varchar comments
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    NOTIFICATIONS {
+        bigint id PK
+        bigint user_id FK
+        bigint order_id FK
+        varchar type
+        varchar message
+        boolean is_read
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    OUTBOX_EVENTS {
+        bigint id PK
+        varchar event_id UK
+        varchar event_type
+        varchar aggregate_type
+        bigint aggregate_id
+        json payload
+        varchar status
+        int attempts
+        datetime next_attempt_at
+        datetime sent_at
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+    SYSTEM_SETTINGS {
+        bigint id PK
+        decimal approval_threshold
+        char currency
+        datetime created_at
+        bigint created_by FK
+        datetime updated_at
+        bigint updated_by FK
+    }
+
+    USERS ||--o{ SESSIONS : owns
+    USERS ||--o{ USER_ROLES : assigned
+    ROLES ||--o{ USER_ROLES : grants
+    USERS ||--o{ CUSTOMERS : creates
+    USERS |o--o| CUSTOMERS : shops
+    USERS ||--o{ SALES_ORDERS : creates
+    CUSTOMERS ||--o{ SALES_ORDERS : places
+    CATEGORIES ||--o{ PRODUCTS : groups
+    PRODUCTS ||--|| INVENTORY : balance
+    PRODUCTS ||--o{ INVENTORY_MOVEMENTS : ledger
+    SALES_ORDERS ||--|{ SALES_ORDER_ITEMS : contains
+    PRODUCTS ||--o{ SALES_ORDER_ITEMS : selected
+    SALES_ORDER_ITEMS ||--o| STOCK_RESERVATIONS : reserves
+    SALES_ORDERS ||--o| APPROVAL_REQUESTS : approval
+    USERS o|--o{ APPROVAL_REQUESTS : decides
+    SALES_ORDERS ||--o{ ORDER_STATUS_HISTORY : history
+    SALES_ORDERS o|--o{ NOTIFICATIONS : relates
+    USERS ||--o{ NOTIFICATIONS : receives

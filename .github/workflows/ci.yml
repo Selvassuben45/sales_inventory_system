@@ -1,0 +1,37 @@
+name: Verify
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: sales_inventory_test
+          MYSQL_USER: tester
+          MYSQL_PASSWORD: ci-password
+          MYSQL_ROOT_PASSWORD: ci-root
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping --protocol=TCP -h 127.0.0.1" --health-interval=5s --health-retries=30
+    env:
+      DATABASE_URL: mysql+pymysql://tester:ci-password@127.0.0.1/sales_inventory_test
+      SECRET_KEY: ephemeral-ci-only-key-for-test-process
+      CORS_ORIGINS: http://127.0.0.1:8011
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r backend/requirements.txt
+      - run: cd backend && python -m pytest && alembic check
+      - run: cd frontend && npm ci && npm run lint && npm test && npm run build
+      - run: cd frontend && npx playwright install --with-deps chromium
+      - run: |
+          cd backend
+          uvicorn app.web:app --port 8011 &
+          cd ../frontend
+          curl --retry 15 --retry-connrefused --fail http://127.0.0.1:8011/health
+          npm run e2e
