@@ -33,6 +33,16 @@ Screenshots use synthetic data from the test environment.
 
 ## Quick start
 
+### GitHub Codespaces demo
+
+[Create a two-core Codespace](https://codespaces.new/Selvassuben45/sales_inventory_system?quickstart=1) or choose **Code → Codespaces** on GitHub. Wait for the startup log to show `Stockroom ready`. Open port 8000 in **Ports**. The demo runs a separate MySQL instance with six products and 27 sample orders. Email stays in local previews.
+
+The owner can open `.local/assessment.env` in the private editor for the generated passwords. Use `admin@example.org`, `demo.sales@example.org` or `demo.manager@example.org` with the matching password. Never share the environment file. For customer checkout, create a test account under `/shop`.
+
+Use synthetic data only. Keep MySQL private. Share only port 8000 during a supervised demo, then stop the Codespace to conserve compute. Stored Codespaces still consume storage. Rebuilding the container can reset demo data.
+
+### Local Docker Compose
+
 Use Docker with Compose to run the React build, FastAPI, MySQL and the email worker together. For separate development servers, follow the [Windows setup guide](docs/development/setup.md).
 
 ### 1. Configure a fresh checkout
